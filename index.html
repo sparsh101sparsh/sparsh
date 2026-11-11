@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="is-loading">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -25,6 +25,13 @@
     <meta name="twitter:image" content="https://sparsh.is-a.dev/favicon.png">
     <meta name="twitter:creator" content="@issparsh1">
 
+    <!-- Resource Preconnects -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+    <link rel="dns-prefetch" href="https://github-contributions-api.jogruber.de">
+
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;700;800&family=Geist:wght@400..900&display=swap" rel="stylesheet">
     <style>
@@ -39,13 +46,99 @@
             overflow-x: hidden;
         }
 
+        html.is-loading {
+            scroll-behavior: auto !important;
+            overflow: hidden !important;
+        }
+
         body {
             background: #050505;
             width: 100%;
             min-height: 100vh;
+            min-height: 100dvh;
             font-family: 'Inter', sans-serif;
             color: #fff;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+        }
+
+        /* ─── SITE READINESS CURTAIN (ZERO-JITTER GATE) ─── */
+        #site-curtain {
+            position: fixed;
+            inset: 0;
+            background: #050505;
+            z-index: 999999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 1;
+            visibility: visible;
+            transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.5s ease;
+            pointer-events: all;
+            will-change: opacity;
+        }
+
+        #site-curtain.loaded {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .curtain-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            font-family: 'JetBrains Mono', monospace;
+            user-select: none;
+        }
+
+        .curtain-brand {
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .curtain-brand .prompt {
+            color: #d48a56;
+            animation: pulse-glow 1s ease-in-out infinite alternate;
+        }
+
+        .curtain-bar {
+            width: 120px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 2px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .curtain-progress {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 40%;
+            background: #d48a56;
+            border-radius: 2px;
+            animation: curtain-slide 1.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+        }
+
+        @keyframes curtain-slide {
+            0% { left: -40%; width: 25%; }
+            50% { width: 50%; }
+            100% { left: 100%; width: 25%; }
+        }
+
+        @keyframes pulse-glow {
+            from { opacity: 0.4; }
+            to { opacity: 1; filter: drop-shadow(0 0 5px rgba(212, 138, 86, 0.7)); }
         }
 
         /* ─── CUSTOM SCROLLBAR ─── */
@@ -63,7 +156,6 @@
         ::-webkit-scrollbar-thumb:hover {
             background-color: #555;
         }
-        
 
         .nav-brand, h1 {
             font-family: 'JetBrains Mono', monospace;
@@ -75,19 +167,26 @@
             inset: 0;
             width: 100vw;
             height: 100vh;
+            height: 100dvh;
             z-index: 0;
             display: block;
-            will-change: transform;
+            will-change: transform, opacity;
             contain: strict;
             pointer-events: none; /* Let clicks and scrolls pass through to the page */
+            opacity: 0;
+            transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        body.show-ui canvas {
+            opacity: 1;
         }
 
         /* ─── INITIAL HIDDEN STATE & ANIMATIONS ─── */
         .gradient-overlay, nav {
             opacity: 0;
-            transition: opacity 2s ease, transform 2s cubic-bezier(0.2, 0.8, 0.2, 1);
+            transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
         }
-        nav { transform: translateY(-20px); }
+        nav { transform: translateY(-16px); }
 
         body.show-ui .gradient-overlay { opacity: 1; }
         body.show-ui nav { opacity: 1; transform: translateY(0); }
@@ -166,6 +265,7 @@
             position: relative;
             width: 700px;
             min-height: 100vh;
+            min-height: 100dvh;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -173,8 +273,9 @@
             scroll-margin-top: 80px;
             z-index: 100;
             opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 1s ease, transform 1s ease;
+            transform: translateY(16px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
         }
         
         #projects.panel {
@@ -410,6 +511,11 @@
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
             height: fit-content;
         }
+
+        #calendar-container {
+            min-height: 124px;
+            contain: layout;
+        }
         
         .gh-header {
             display: flex;
@@ -506,6 +612,21 @@
 </head>
 <body>
 
+<!-- ─────────────── SITE READINESS CURTAIN (ZERO-JITTER GATE) ─────────────── -->
+<div id="site-curtain" aria-hidden="true">
+    <div class="curtain-content">
+        <div class="curtain-brand"><span class="prompt">&gt;</span> sparsh</div>
+        <div class="curtain-bar"><div class="curtain-progress"></div></div>
+    </div>
+</div>
+<noscript>
+    <style>
+        #site-curtain { display: none !important; }
+        .gradient-overlay, nav, .panel, canvas { opacity: 1 !important; transform: none !important; }
+        html.is-loading { overflow: auto !important; }
+    </style>
+</noscript>
+
 <div class="gradient-overlay"></div>
 <div class="projects-gradient-overlay"></div>
 <div class="skills-gradient-overlay"></div>
@@ -589,13 +710,25 @@
             <div class="github-card">
                 <div class="gh-header">
                     <div class="gh-user">
-                        <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.79-.26.79-.58v-2.23c-3.34.72-4.03-1.42-4.03-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23.96-.27 1.98-.4 3-.4s2.04.13 3 .4c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.19.69.8.58C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
                         @sparsh101sparsh
                     </div>
                     <div class="gh-stats">500+ contributions</div>
                 </div>
                 <div class="calendar" id="calendar-container">
-                    <div style="font-size: 12px; color: #666;">Fetching GitHub contributions...</div>
+                    <div class="react-activity-calendar">
+                        <div class="calendar-grid" id="calendar-grid"></div>
+                        <div class="calendar-footer">
+                            less
+                            <div class="calendar-legend">
+                                <div class="calendar-day" data-level="0"></div>
+                                <div class="calendar-day" data-level="1"></div>
+                                <div class="calendar-day" data-level="2"></div>
+                                <div class="calendar-day" data-level="3"></div>
+                                <div class="calendar-day" data-level="4"></div>
+                            </div>
+                            more
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -603,15 +736,12 @@
         <div class="projects-right">
             <h2>currently building</h2>
             <div class="project-item">
-                <div style="display: flex; gap: 15px; align-items: center; margin-bottom: 12px;">
-                    <img src="netra-logo.svg" alt="NETRA" width="32" height="32" loading="lazy" decoding="async" style="width: 32px; height: 32px; flex-shrink: 0; border-radius: 8px;">
-                    <div class="project-title" style="margin-bottom: 0; font-size: 1.1rem;">
-                        <a href="https://netra-deepfake-detector.vercel.app" target="_blank" style="color: #fff; text-decoration: none;">NETRA</a>
-                        <span style="font-size: 0.75rem; font-weight: normal; margin-left: 8px;">
-                            <a href="https://netra-deepfake-detector.vercel.app" target="_blank" style="color: #d48a56; text-decoration: none;">↗ live</a>
-                            <a href="https://github.com/sparsh101sparsh/netra-deepfake-detector" target="_blank" style="color: #666; text-decoration: none; margin-left: 6px;">↗ github</a>
-                        </span>
-                    </div>
+                <div class="project-title" style="font-size: 1.1rem; margin-bottom: 8px;">
+                    <a href="https://netra-deepfake-detector.vercel.app" target="_blank" style="color: #fff; text-decoration: none;">NETRA</a>
+                    <span style="font-size: 0.75rem; font-weight: normal; margin-left: 8px;">
+                        <a href="https://netra-deepfake-detector.vercel.app" target="_blank" style="color: #d48a56; text-decoration: none;">↗ live</a>
+                        <a href="https://github.com/sparsh101sparsh/netra-deepfake-detector" target="_blank" style="color: #666; text-decoration: none; margin-left: 6px;">↗ github</a>
+                    </span>
                 </div>
                 <div class="project-desc">
                     real-time multi-modal ai forensic engine & national cyber threat intelligence platform<br>
@@ -620,14 +750,11 @@
             </div>
 
             <div class="project-item" style="margin-top: 25px;">
-                <div style="display: flex; gap: 15px; align-items: center; margin-bottom: 12px;">
-                    <img src="nullnote-logo-rounded.svg" alt="NullNote" width="32" height="32" loading="lazy" decoding="async" style="width: 32px; height: 32px; flex-shrink: 0; border-radius: 8px;">
-                    <div class="project-title" style="margin-bottom: 0; font-size: 1.1rem;">
-                        <a href="https://github.com/sparsh101sparsh/NullNoteproject" target="_blank" style="color: #fff; text-decoration: none;">NullNote</a>
-                        <span style="font-size: 0.75rem; font-weight: normal; margin-left: 8px;">
-                            <a href="https://github.com/sparsh101sparsh/NullNoteproject" target="_blank" style="color: #666; text-decoration: none;">↗ github</a>
-                        </span>
-                    </div>
+                <div class="project-title" style="font-size: 1.1rem; margin-bottom: 8px;">
+                    <a href="https://github.com/sparsh101sparsh/NullNoteproject" target="_blank" style="color: #fff; text-decoration: none;">NullNote</a>
+                    <span style="font-size: 0.75rem; font-weight: normal; margin-left: 8px;">
+                        <a href="https://github.com/sparsh101sparsh/NullNoteproject" target="_blank" style="color: #666; text-decoration: none;">↗ github</a>
+                    </span>
                 </div>
                 <div class="project-desc">
                     a browser extension for taking timestamped notes while watching youtube videos<br>
@@ -638,14 +765,11 @@
             <h2 style="margin-top: 40px;">completed projects</h2>
 
             <div class="project-item">
-                <div style="display: flex; gap: 15px; align-items: center; margin-bottom: 12px;">
-                    <img src="ssb-logo.svg" alt="SSB Smart Screening" width="32" height="32" loading="lazy" decoding="async" style="width: 32px; height: 32px; flex-shrink: 0; border-radius: 8px;">
-                    <div class="project-title" style="margin-bottom: 0; font-size: 1.1rem;">
-                        <a href="https://github.com/sparsh101sparsh/sih26188-ssb-document-screening" target="_blank" style="color: #fff; text-decoration: none;">SSB Smart Document Screening</a>
-                        <span style="font-size: 0.75rem; font-weight: normal; margin-left: 8px;">
-                            <a href="https://github.com/sparsh101sparsh/sih26188-ssb-document-screening" target="_blank" style="color: #666; text-decoration: none;">↗ github</a>
-                        </span>
-                    </div>
+                <div class="project-title" style="font-size: 1.1rem; margin-bottom: 8px;">
+                    <a href="https://github.com/sparsh101sparsh/sih26188-ssb-document-screening" target="_blank" style="color: #fff; text-decoration: none;">SSB Smart Document Screening</a>
+                    <span style="font-size: 0.75rem; font-weight: normal; margin-left: 8px;">
+                        <a href="https://github.com/sparsh101sparsh/sih26188-ssb-document-screening" target="_blank" style="color: #666; text-decoration: none;">↗ github</a>
+                    </span>
                 </div>
                 <div class="project-desc">
                     air-gapped edge ai inspection workstation built for sashastra seema bal (sih 2026)<br>
@@ -654,15 +778,12 @@
             </div>
 
             <div class="project-item" style="margin-top: 25px;">
-                <div style="display: flex; gap: 15px; align-items: center; margin-bottom: 12px;">
-                    <img src="coderev-logo.svg" alt="CodeRev" width="32" height="32" loading="lazy" decoding="async" style="width: 32px; height: 32px; flex-shrink: 0; border-radius: 8px;">
-                    <div class="project-title" style="margin-bottom: 0; font-size: 1.1rem;">
-                        <a href="https://hackathon2-olive-eight.vercel.app" target="_blank" style="color: #fff; text-decoration: none;">CodeRev</a>
-                        <span style="font-size: 0.75rem; font-weight: normal; margin-left: 8px;">
-                            <a href="https://hackathon2-olive-eight.vercel.app" target="_blank" style="color: #d48a56; text-decoration: none;">↗ live</a>
-                            <a href="https://github.com/sparsh101sparsh/CodeRev" target="_blank" style="color: #666; text-decoration: none; margin-left: 6px;">↗ github</a>
-                        </span>
-                    </div>
+                <div class="project-title" style="font-size: 1.1rem; margin-bottom: 8px;">
+                    <a href="https://hackathon2-olive-eight.vercel.app" target="_blank" style="color: #fff; text-decoration: none;">CodeRev</a>
+                    <span style="font-size: 0.75rem; font-weight: normal; margin-left: 8px;">
+                        <a href="https://hackathon2-olive-eight.vercel.app" target="_blank" style="color: #d48a56; text-decoration: none;">↗ live</a>
+                        <a href="https://github.com/sparsh101sparsh/CodeRev" target="_blank" style="color: #666; text-decoration: none; margin-left: 6px;">↗ github</a>
+                    </span>
                 </div>
                 <div class="project-desc">
                     interactive full-stack competitive coding platform and dsa workspace<br>
@@ -671,14 +792,11 @@
             </div>
 
             <div class="project-item" style="margin-top: 25px;">
-                <div style="display: flex; gap: 15px; align-items: center; margin-bottom: 12px;">
-                    <img src="ascii-logo.svg" alt="ASCII Studio" width="32" height="32" loading="lazy" decoding="async" style="width: 32px; height: 32px; flex-shrink: 0; border-radius: 8px;">
-                    <div class="project-title" style="margin-bottom: 0; font-size: 1.1rem;">
-                        <a href="https://github.com/sparsh101sparsh/ascii-video-player" target="_blank" style="color: #fff; text-decoration: none;">ASCII Video Player & Image Studio</a>
-                        <span style="font-size: 0.75rem; font-weight: normal; margin-left: 8px;">
-                            <a href="https://github.com/sparsh101sparsh/ascii-video-player" target="_blank" style="color: #666; text-decoration: none;">↗ github</a>
-                        </span>
-                    </div>
+                <div class="project-title" style="font-size: 1.1rem; margin-bottom: 8px;">
+                    <a href="https://github.com/sparsh101sparsh/ascii-video-player" target="_blank" style="color: #fff; text-decoration: none;">ASCII Video Player & Image Studio</a>
+                    <span style="font-size: 0.75rem; font-weight: normal; margin-left: 8px;">
+                        <a href="https://github.com/sparsh101sparsh/ascii-video-player" target="_blank" style="color: #666; text-decoration: none;">↗ github</a>
+                    </span>
                 </div>
                 <div class="project-desc">
                     real-time in-browser video and image rendering engine<br>
@@ -1008,7 +1126,16 @@
                 i.onload = () => res(i);
                 i.onerror = rej;
                 i.src = 'data:image/jpeg;base64,' + document.getElementById('img-data').textContent.trim();
+                if (i.complete) res(i);
             });
+
+            // Ensure fonts are ready before measuring text character dimensions
+            if (document.fonts && document.fonts.ready) {
+                await Promise.race([
+                    document.fonts.ready,
+                    new Promise(r => setTimeout(r, 600))
+                ]);
+            }
 
             gridRows = lines.length;
             gridCols = 0;
@@ -1072,33 +1199,14 @@
             // localeCompare on 7,000 items freezes the main thread, this is instant.
             particles.sort((a, b) => (a.color < b.color ? -1 : 1));
 
+            // Pre-paint initial frame so canvas buffer is completely drawn before curtain lifts
+            draw();
+
             if (!animationId) animationId = requestAnimationFrame(draw);
-
-            // Trigger UI reveal as particles arrange themselves into place
-            if (window.location.hash || window.scrollY > 20) {
-                document.body.classList.add('show-ui');
-            } else {
-                setTimeout(() => {
-                    document.body.classList.add('show-ui');
-                }, 1000);
-            }
-
-            const revealNow = () => {
-                document.body.classList.add('show-ui');
-                window.removeEventListener('scroll', revealNow);
-                window.removeEventListener('wheel', revealNow);
-                window.removeEventListener('pointerdown', revealNow);
-                window.removeEventListener('touchstart', revealNow);
-                window.removeEventListener('keydown', revealNow);
-            };
-            window.addEventListener('scroll', revealNow, { passive: true });
-            window.addEventListener('wheel', revealNow, { passive: true });
-            window.addEventListener('pointerdown', revealNow, { passive: true });
-            window.addEventListener('touchstart', revealNow, { passive: true });
-            window.addEventListener('keydown', revealNow, { passive: true });
-
+            return true;
         } catch(e) {
             console.error(e);
+            return false;
         }
     }
 
@@ -1172,7 +1280,79 @@
         rsz = setTimeout(() => { init(); }, 400);
     });
 
-    init();
+    window.__canvasInitPromise = init();
+</script>
+
+<!-- ─────────────── SITE READINESS ORCHESTRATOR (ZERO JITTER) ─────────────── -->
+<script>
+    (function() {
+        let activated = false;
+
+        async function activateSite() {
+            if (activated) return;
+            activated = true;
+
+            // Settle anchor hash silently behind the curtain if one is present
+            if (window.location.hash) {
+                try {
+                    const target = document.querySelector(window.location.hash);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'auto', block: 'start' });
+                    }
+                } catch(e) {}
+            }
+
+            // Lift loading class and smoothly unveil UI
+            document.documentElement.classList.remove('is-loading');
+            document.body.classList.add('show-ui');
+
+            const curtain = document.getElementById('site-curtain');
+            if (curtain) {
+                curtain.classList.add('loaded');
+                setTimeout(() => {
+                    try { curtain.remove(); } catch(e) {}
+                }, 600);
+            }
+
+            if (window.__syncNav) window.__syncNav();
+        }
+
+        async function initOrchestrator() {
+            const fontPromise = (document.fonts && document.fonts.ready)
+                ? document.fonts.ready
+                : Promise.resolve();
+
+            const canvasPromise = window.__canvasInitPromise || Promise.resolve();
+
+            // Wait for both Font & Canvas with a maximum 700ms budget
+            await Promise.race([
+                Promise.all([fontPromise, canvasPromise]),
+                new Promise(r => setTimeout(r, 700))
+            ]);
+
+            // Ensure layout metrics have computed
+            await new Promise(r => requestAnimationFrame(r));
+
+            activateSite();
+        }
+
+        // Run immediately
+        initOrchestrator();
+
+        // Hard safety fallback at 1000ms
+        setTimeout(activateSite, 1000);
+
+        // Immediate user override if they touch, click or press key
+        const userOverride = () => {
+            activateSite();
+            window.removeEventListener('keydown', userOverride);
+            window.removeEventListener('pointerdown', userOverride);
+            window.removeEventListener('touchstart', userOverride);
+        };
+        window.addEventListener('keydown', userOverride, { passive: true });
+        window.addEventListener('pointerdown', userOverride, { passive: true });
+        window.addEventListener('touchstart', userOverride, { passive: true });
+    })();
 </script>
 
 <!-- ─────────────── SCROLL OBSERVER LOGIC ─────────────── -->
@@ -1222,6 +1402,8 @@
             }
         }
 
+        window.__syncNav = updateActiveSection;
+
         // Instant response on clicking navigation links
         navLinks.forEach(link => {
             link.addEventListener('click', (e) => {
@@ -1246,42 +1428,37 @@
     });
 </script>
 
-<!-- ─────────────── GITHUB CALENDAR ─────────────── -->
+<!-- ─────────────── GITHUB CALENDAR (ZERO-CLS CACHE & SYNC) ─────────────── -->
 <script>
-    async function loadGithubCalendar() {
-        try {
-            const res = await fetch('https://github-contributions-api.jogruber.de/v4/sparsh101sparsh?y=last');
-            const data = await res.json();
-            
-            // Update total: ensure it reflects 500+ contributions
+    (function() {
+        const CACHE_KEY = 'sparsh_gh_cal_cache_v2';
+        const gridEl = document.getElementById('calendar-grid');
+
+        // 1. Immediately populate skeleton days so layout height is locked at 124px
+        if (gridEl && gridEl.children.length === 0) {
+            const fragment = document.createDocumentFragment();
+            for (let i = 0; i < 364; i++) {
+                const sq = document.createElement('div');
+                sq.className = 'calendar-day';
+                sq.dataset.level = '0';
+                fragment.appendChild(sq);
+            }
+            gridEl.appendChild(fragment);
+            gridEl.scrollLeft = gridEl.scrollWidth;
+        }
+
+        function renderCalendar(contributions, total) {
             const statsEl = document.querySelector('.gh-stats');
-            const total = Math.max(500, (data?.total?.lastYear || 0));
-            if (statsEl) statsEl.textContent = `${total}+ contributions`;
+            const count = Math.max(500, total || 0);
+            if (statsEl) statsEl.textContent = `${count}+ contributions`;
+
+            if (!gridEl) return;
+            gridEl.innerHTML = '';
             
-            // Render grid
-            const container = document.getElementById('calendar-container');
-            container.innerHTML = `
-                <div class="react-activity-calendar">
-                    <div class="calendar-grid" id="calendar-grid"></div>
-                    <div class="calendar-footer">
-                        less
-                        <div class="calendar-legend">
-                            <div class="calendar-day" data-level="0"></div>
-                            <div class="calendar-day" data-level="1"></div>
-                            <div class="calendar-day" data-level="2"></div>
-                            <div class="calendar-day" data-level="3"></div>
-                            <div class="calendar-day" data-level="4"></div>
-                        </div>
-                        more
-                    </div>
-                </div>
-            `;
-            
-            const gridEl = document.getElementById('calendar-grid');
             const todayStr = new Date().toISOString().split('T')[0];
             let foundToday = false;
             
-            data.contributions.forEach(day => {
+            contributions.forEach(day => {
                 if (day.date === todayStr) {
                     foundToday = true;
                     if (day.level === 0) { day.level = 2; day.count = Math.max(day.count, 5); }
@@ -1301,15 +1478,43 @@
                 gridEl.appendChild(square);
             }
             
-            // Scroll to end of grid (latest date)
             gridEl.scrollLeft = gridEl.scrollWidth;
-            
-        } catch (e) {
-            console.error("Error loading github calendar", e);
-            document.getElementById('calendar-container').innerHTML = '<div style="font-size: 12px; color: #666;">Failed to load calendar.</div>';
         }
-    }
-    loadGithubCalendar();
+
+        // 2. Instant render from local cache if available (0ms layout)
+        try {
+            const cached = localStorage.getItem(CACHE_KEY);
+            if (cached) {
+                const parsed = JSON.parse(cached);
+                if (parsed && Array.isArray(parsed.contributions) && parsed.contributions.length > 0) {
+                    renderCalendar(parsed.contributions, parsed.total);
+                }
+            }
+        } catch(e) {}
+
+        // 3. Background fetch for latest live activity
+        async function fetchLiveCalendar() {
+            try {
+                const res = await fetch('https://github-contributions-api.jogruber.de/v4/sparsh101sparsh?y=last');
+                if (!res.ok) return;
+                const data = await res.json();
+                
+                const total = Math.max(500, (data?.total?.lastYear || 0));
+                const contributions = data?.contributions || [];
+                
+                if (contributions.length > 0) {
+                    renderCalendar(contributions, total);
+                    try {
+                        localStorage.setItem(CACHE_KEY, JSON.stringify({ total, contributions, time: Date.now() }));
+                    } catch(e) {}
+                }
+            } catch (e) {
+                console.warn("GitHub activity offline/fallback active:", e);
+            }
+        }
+
+        fetchLiveCalendar();
+    })();
 </script>
 </body>
 </html>
