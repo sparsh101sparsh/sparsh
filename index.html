@@ -603,10 +603,102 @@
             nav { padding: 0 24px; height: 60px; }
             .nav-links { gap: 15px; }
         }
+        #mobile-notice {
+            display: none;
+        }
+
         @media (max-width: 768px) {
             h1 { font-size: 1.8rem; letter-spacing: 4px; }
             .nav-links { display: none; }
             .btn { width: 240px; }
+
+            #mobile-notice {
+                display: flex;
+                position: fixed;
+                inset: 0;
+                background: #050505;
+                z-index: 9999999;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                padding: 32px 24px;
+                text-align: center;
+                font-family: 'JetBrains Mono', monospace;
+                transition: opacity 0.3s ease, visibility 0.3s ease;
+            }
+
+            .mobile-notice-box {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 16px;
+                max-width: 320px;
+            }
+
+            .mobile-notice-brand {
+                font-size: 1rem;
+                font-weight: 700;
+                letter-spacing: 4px;
+                color: #fff;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                margin-bottom: 4px;
+            }
+
+            .mobile-notice-brand .prompt {
+                color: #d48a56;
+                animation: pulse-glow 1.2s ease-in-out infinite alternate;
+            }
+
+            .mobile-notice-msg {
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 0.95rem;
+                font-weight: 500;
+                font-variant: all-small-caps;
+                font-variant-caps: all-small-caps;
+                font-feature-settings: "smcp" 1, "c2sc" 1;
+                letter-spacing: 3px;
+                line-height: 1.6;
+                color: #dcdcdc;
+                text-transform: lowercase;
+                margin: 0;
+            }
+
+            .mobile-notice-sub {
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 0.72rem;
+                font-variant: all-small-caps;
+                font-variant-caps: all-small-caps;
+                letter-spacing: 2px;
+                color: #666;
+                text-transform: lowercase;
+                margin-top: 2px;
+            }
+
+            .mobile-notice-continue {
+                margin-top: 24px;
+                background: transparent;
+                border: 1px solid rgba(255, 255, 255, 0.12);
+                color: #666;
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 0.7rem;
+                font-variant: all-small-caps;
+                font-variant-caps: all-small-caps;
+                letter-spacing: 2px;
+                padding: 8px 18px;
+                border-radius: 4px;
+                cursor: pointer;
+                text-transform: lowercase;
+                transition: all 0.2s ease;
+            }
+
+            .mobile-notice-continue:hover,
+            .mobile-notice-continue:active {
+                color: #fff;
+                border-color: #d48a56;
+                background: rgba(212, 138, 86, 0.08);
+            }
         }
     </style>
 </head>
@@ -626,6 +718,16 @@
         html.is-loading { overflow: auto !important; }
     </style>
 </noscript>
+
+<!-- ─────────────── MOBILE VIEWPORT NOTICE ─────────────── -->
+<div id="mobile-notice" aria-live="polite">
+    <div class="mobile-notice-box">
+        <div class="mobile-notice-brand"><span class="prompt">&gt;</span> sparsh</div>
+        <p class="mobile-notice-msg">open this in a web browser</p>
+        <div class="mobile-notice-sub">desktop viewport recommended</div>
+        <button id="mobile-notice-continue" class="mobile-notice-continue" type="button">[ continue to site anyway ]</button>
+    </div>
+</div>
 
 <div class="gradient-overlay"></div>
 <div class="projects-gradient-overlay"></div>
@@ -1315,6 +1417,19 @@
             }
 
             if (window.__syncNav) window.__syncNav();
+
+            // Mobile notice dismiss handler
+            const mobileNotice = document.getElementById('mobile-notice');
+            const mobileContinueBtn = document.getElementById('mobile-notice-continue');
+            if (mobileContinueBtn && mobileNotice) {
+                mobileContinueBtn.addEventListener('click', () => {
+                    mobileNotice.style.opacity = '0';
+                    mobileNotice.style.pointerEvents = 'none';
+                    setTimeout(() => {
+                        mobileNotice.style.display = 'none';
+                    }, 300);
+                });
+            }
         }
 
         async function initOrchestrator() {
