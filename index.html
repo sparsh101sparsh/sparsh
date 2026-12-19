@@ -27,14 +27,27 @@
     <meta name="twitter:creator" content="@issparsh1">
 
     <!-- Resource Preconnects -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="dns-prefetch" href="https://github-contributions-api.jogruber.de">
 
-    <!-- Fonts (non-render-blocking, trimmed weights, no unused Inter) -->
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Geist:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Geist:wght@400;700&display=swap" rel="stylesheet"></noscript>
+    <!-- Self-hosted Fonts (zero external font DNS/TLS handshake) -->
+    <link rel="preload" as="font" type="font/woff2" href="assets/jetbrains-mono-latin.v1.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="assets/geist-latin.v1.woff2" crossorigin>
     <style>
+        @font-face {
+            font-family: 'JetBrains Mono';
+            font-style: normal;
+            font-weight: 400 800;
+            font-display: swap;
+            src: url('assets/jetbrains-mono-latin.v1.woff2') format('woff2');
+        }
+        @font-face {
+            font-family: 'Geist';
+            font-style: normal;
+            font-weight: 400 700;
+            font-display: swap;
+            src: url('assets/geist-latin.v1.woff2') format('woff2');
+        }
+
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
         html {
@@ -998,90 +1011,8 @@
 </div>
 
 
-<script id="ascii-data" type="text/plain">
-@@@@@@@@@@@@@@@@@%###+-=***+*+-=-==-=--=*++-:=++=--==-==+#*+++=++==++=+--=====--=-===---=====---:::-:+:-+-===#--+#%**++%#*=====-+++##*****#***+=++++**#@##***++++==-=++===*+++==+=-+===+=-==-+++=++=+++==-==++++===*#%#+*##%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%%
-@@@@@@@@@@@@@@@@@+:+#=+===+****+=+*+===--*-===++--*=#+:=++++#+=-=-::-==+*+**++*#****+++===--:--:----:.-:..:*++#--++=+##%#==-===--*+=-===++**%##-==*+=-+===-=++=-=++++=-+*=+=+++==++=*#*---::-:::--====--=+*=--=--**#@####+@@#*@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%@@%%%%@%%
-@@@@@@@@@@@@%%#%**@@@@@@+:-==+======--.-.-=:-:-=-:-:-+=+++=+=----=+**##*##***+++***+===--==----==-::--:::=++-=+=*%%%%%%%##++=-==-===++=--=-::-+=++=-==+++=====+++=++++*++++*+++=====+++++=====-----=====---========*#%@@@##@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%@@%%%%
-@@@@@@@@@@@@@@@@@@@@@@@@@@=-:::::..:::=-:+=-=*=---====**+**-=--++**#%%%%#%##%%%%@#---=+%*=-=-:-==-=:-=::=+====:*#+****#*++===-=+-=*+-:-=+=+=**++-=+==--=+===-=-+@@@%####**%#*+*+=*=++===**+===++=+=+++*-===--==-:=--+%%#+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%%%%%%
-@@@@@@@@@@@@@@@@@@@@@@@@@@*:--:-+++++*@#=++=---:-++++*+**+=:=***#*++=====+++*###%##%%##*==-------::=-.:-+*==-+*+#*++*++=+=++=--==---+++++**+-+-+*+=--=======-*%%@###*##%#*++++++===++=+=--+**+=##=++==+==-==-===-+:-::=+*%#*=++*##@@@%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%@@%
-@@@@@@@@@@@@@@@@%%@@@@@@@#-:.-**++++=+===-+===--=++=:==--=****+=--:::--::..::-=++===++***+-+-:::--:.-==:+*+--*#+*#+=++**++=+======++++=++++*+==*+----==***+=+#%%@*+*%##++-=***++++=----++*##*****#+==-==+=++=-==-=:==--:---=+:-::-=+##%@%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%@
-@@@@@@@@@@@@@@@%##**#-*+==+==*+=++=-*=-+===-:-=+-===-:.:=+*#*==--::::::==+*####**#****++=--=+==++--+:::-=++=-**++****+=++-+=++--=+*++=+##*=*+*%#*=-+####*##*%%@#+=*+=--:-+=-----+##++=*+==-===++*+===-======*+===+===--++---:-+%+===::+#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%#
-@@@@@@@@@@@@@#**@@@@@*-=*#=:=+++*+-==+=:...:+=-:=--:::-=+*#*=::::::===--==+*+*+**+++++*====+==--+=+::=-+####+-#+==+#+++==-+=-++=+**++*%%##*++@##+-=%%@##%#=+%%#--=+=::---=****+++++*+=-=---=+=----==-::-=:.::::+==-:-==-:-::---:---:--==-:=+##%@%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%@%%
-@@@@@@@@@@#+==@@@@%=+++++-::-:#++-.=-.-. ==:...:::---:=**++-:::.:..:--=-+*+*-:=++*##*+#*+#==--:-=*-.=-=*#%**%%--==+===-:==:+++==+##*+*@@%#**+#@#+-=#%@@@%#++%#--==-:--:-=+-===-==+=++==--:---:-::..:::::::-=--===:::.---::-::::::::::-*:---=-..  .-*%%###@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%#@%%%%%%%%%
-@@@@@@@@@@@%%%@%*++*+**+-==:.:.==----::.::.::-:-::+---++**+-:.:.:-------+**+==+##+=+##+*#=---:-=+#-::-+*#*#%##*+=-----=-:===*%%*=%%%%#%@%#**+###*--#%@@@%%###=--=--::-==-==++=+==----==-:----::::-::::::--=: :-:::---:::-::---===**+=--=**+**#**%#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%%%%
-@@@@@@@@@@@@@@%*+=====---:::.-.-:...-++#+#++==--:-===-+++*+=-::--:-==-==+-::-+#+==+#%**%+-=-=+==*#=:==****%#*-=++++-==-===++#%%@*=%%@###*+#+:=#+=-:=**#*+++++-=---::-=+*****+++===----:::.:.:.::.::-====+++@@@@@%#++==+*#@@%%@@@@@%%##*+++++*#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%%@@@
-@@@@@@@@@@@@@@*+++--====..:-::::-:+++==%#*#*=-::.-==+-+**+=+=-------=-==---=#*=::+***+=*+=%*==+++#*:-=++**+=---+=----::++##%%@@@%*-=#****===--*+==---#+++==-:-:-::--=****==-+**-----::-::::-...::----:-==::=%@@%%%@%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%@@@@@%@@@@%%%%%%#
-@@@@@@@@@@@@@@*-....::::......:--+**+**+++==+++-:=-+=:=***---===-::::---:::=*---.+#===--++-+**+***#+-=+*++=++=----------+@%%@%%@%%+--====--==:-==---=-===------:-::::---:--:---:::::::----=:::---::::=-++:---===--=---=++++*+*#%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%%%%%@%%%###*##
-@@@@@@@@@@@@@%*-:::.... ..:-=+==*##*%#%+##+=-----:=-==::=*+-::--=+===-:..:=*+=-:::+*-:-+---=*#*++=**=+*+==+===:------::-=%%*#*+==---::-------------:::----::::..::---=+++*-==::=+*=::.::-------:::::--:------::::-----------++--=*##@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%#****#@@@@@@
-@@@@@@@@@@@@@%*====::-:-++==-:=###***++*==++==-=-::--==-:-===---:....:.::-==++===--:---:--===*#+=++++=--====-===-------:-+%***==+=:----------:---::---:--:::::----::--:+*=-===-===+===--:---:::::-::::::--------:-::-----:------==-+##%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%%%#%%####%%@@@@@@@@@@%#
-@@@@@@@@@@@@@@#+=--=-:=+=----*###*+=======-=-::.:-.--.::::..:::::::::::..:==-++=-=--:::::---=--=+=-+++=-:--===-----::-:::-+===-==+=:-::------::--:.:::-::------==:-:----=-==+*++*+-:--+-:::::--::::.:::-:::::::::--:--::::--:.---:--=+%#%***#%@@@@%#####*######******+****%@@@@@@@@@@%%#%%@@@@@@@@@%@@@@%%%%
-@@@@@@@@@@@@@@*+++##+*++==--+##**##*++=+==----------::--::::..::.:.:.:.....:-+=+--::--=-----==--=++=====+=-----=-----:::--===-------::---=----::-=--:--::--::------=**+==++#+=*+====-----::::.:::::::::::.:.:::::::-::::--::::::---=-::--====++==+*+**++++++*++**++*++++++++++*#%%%@@@@@@@@@@@@@@%@@@@@%@@@@
-@@@@@@@@@@%#*=+++****++**+=-:-:-++++++-.::::::::::::---:::::::::::::..-:.----:-::----------===---------=--=---------------=-=-----::::---:::::-::-::::-::-::::-:---=+*****####*+===----:::.::::.::::::..:::.:::::-::::.:-:::=--::---=#@@%****+*@*-=+%@@@@@@########*****++++=+==+++*@@@@@@@@@@@@@@@@@@@@@%@@
-@@@@@@@@@*=*++******+=-:--:-+#*==+*+=::. -*+=+++##+:-======-=---+=--:-::::..::.:.:::::::---======---------::----:---::-----------:::----------:::::--:.::::::::----:=**#**###****+=-:::::---:::::::-:..--:.::.:-:......::::-.:--==-:--:+*#%%@@@@@@@%@@@@@%@%@@%%@%%%%##*+*+++++=---==-=#@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@**.=****++-.:----=*+-**++-. . :**++-=***=:--:-----:::-+*+==--:...:..:.:-:::::---=-====++*###*+------:-------::----:::::::---::::-::::-:--:-::-:-----::-:-==:-=+++=++==--:::::::::....:...:.:::..::.::-:::::--::::::-.:------:::---=+**#@@@@@@@@@@@@@@@@@@@@@@%%%#+++=+===-----:--#@@@@@@@@@@@@@@@@@
-@@@@@@#++==**+--==-:--:::--::+*+:.   .----=-:::+++==+=--=----:=+**+----::::...:::--:::-=+++++##%%%%%@@@@@@@%%++=------=-------::--==----:::-:::::-:::------::-==:.:---::::::::...:-:-:.:..:....::....:::.:.:--=--:--:::::::::::::-=#@@#++-:-==-+==*@@@@@@@@@@@@@@@%%%%%%%#**#+=+=---===+---::=%@@@@@@@@@@@@@
-@@@@@+=+*+----------:..:..:-=+*-.:. ::::::-:.-*++**+==:::-=-::=-:==-::::::...:::::---=++*##%@%@@@@@@@@@@@@@@@@@@@%#*++=-------::-:------------:--::-::--:::-:::--::-::::::-:::::::::.:-:.:::..-   ...:.::.:.:---=-::::::::..:::::::-====+++=-::=.:--+##@@@@@@@@@@@@@@@@@%%%#***++++=-:-:::-::::.:+@@@@@@@@@@
-@@@@@++++++*#*+=---::.::.::.::=:.:.......:..:--+++-.:..:::::.::::-::::::...::::::--===*###%@@@@@@@@@@@@@@@@@@@@@@@@@@%#+==---------::::-::::--::-:::::::--::::-:::-::::--::::::::...-::. .::. :.:...:::........:-==::.:::::-....:::.:::-::---::::::-#@@@@@@@@@@@@@@@@@@@@@%#*#**++++=-=--:...:::::-:+@@@@@@@
-@@@@@@%++===+---:::.:::.:::::::==-:......:::::--:.....:::::.:-:.::.:::...::-::-:---=***#%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%*+==-----:----:::-::::-----:--:------::.:-::::::::::::-::............:.:...::...::.::..:--=.::.::..-::--::::.:.::.:-=+*%@@@@@@@@@@@@@@@@@@@@@@@@@@%%*+*+++++++=----:::::...:::+@@@@
-@@@@@@@@@@@%#*++=---:-:::::-:.:..::... .: ...::.. ..:..:::...:::...:::.::::.:-:-==**##%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%#++==--------:-----=---=----------::::::::::.::::::----::.:.....:..:.::::....:::.::-...:--:.:--=::::::-===+=-::--===+*%@@@@@@@@@@@@@@@@%#@@@@%%%#*+**+++++++=----==-::::.:::::@@@
-@@@@@@@@@@@@@@@@*+=+=---::.:--.    ..  ::.::....:::::-:.. .::.:::::::::::::::-====+*#%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%#*++=-====--===-=---=--=======-------:::::::..::::::.:--:....... :.::..:.:--::...:-::. .::.:::::..::------::==-:-+=+*****@@%%@@@%#@@@@@#@@%##****++++==++----==--:-:--::..::.+@
-@@@@@@@@@@@@@@@@@#+=*===---::-:::.. ..... ...::.:-..::::...:.:::-:-------=======+*##%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%####*===+=----===-=---=-=----:--:-::::::.......::.::-::::...:..::::..:::::...:..--::-::::...:::::....-:::::.:::---==-=*#%@@@@@#%@@%##%##*+++*******+++++==--===:---::::::.#
-@@@@@@@@@@@@@@@@@@@@#*#*=--++--:-:.:-:..:-..      .:::--=---::::--:-===+*==+++*%#%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%####*#*++*+-=-=====+====---:--====--:-::::--::...::::::::::......::::.........:..:--:::---.  .....:::......::.....::-=*##%%##%@%%###***+*####*****##**+++=+=++=-==-::::.:::
-@@@@@@@@@@@@@@@@@@@@@@@@@@#%@+==::::::::: ... ..::.:=++####++===*#****+++++*#%#%@@@@@@@@@@@@@@@@@@@####%@@@@@@@@@@@@@@@@@@@@@@@@@%%%###**#***+++++===++=---------=-:.::::::..::.....:.:..::::::........::...:....:.::::--+*@@@@%##*+*@@@@@@@@@@@@@@@@@@@@@@@@%###+++*######***+*****+=++==+++==----::--::::-
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#%@@%+*=-:.:-::.:......-#%%@@@%##%%%%%%%#****##%@@@@@@@@@@@@@@@@@@@@@@@@@%####*#@@@@@@@@@@@@@@@@@@@@@@@@@%###***+**++*=*=-*+=---:-=-:::::.:-:::::...:.::::::..:.::  ...  . ...:....::::--+#%%%@@@@@@@@@@@@@@@@@@@@@@%%@%@%%@#**#+*++**#**********#*++++*+++*==---===+---:::::.%
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#@@@=-:-::-::::..::..:=+#@@@@@@%%@@@@@@%%%%#%%@@@@@@@@@@@@@@@@@%@%%%%%@%@@#++***+*#%@@@@@@@@@@@@@@@@@@@@@@%##*#*#+**+*+++===--:-:::.:.::::.:-:::.... ..:..::.::::. . .::::---::..:.:.:.::-=##%%%%%%@@%%#%%#%@@%%%###*+##%%*+++=**+++++++++++==+++=-=++=========--=---:::::::+%
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@*++=-=-:-=-::-..:..:===+#%@@%*%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%#**######%#*+==+++=+#%@@@@@@@@@@@@@@@@@@@@%##*#****++++**++==-::--...::-----:........  ..:-:.::.::. .:........:::::--:---==-:*%%##%##*%%#######*++=+=+===+++======++=====-=----=-=====-======-:::::---:::=*%%
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#@--=-=-:-=-....:.:-:=#%%**+*%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#++====+++++=--=====-=*+@@@@@@@@@@@@@@@%%%*%****+++++*++===-:--:.::------: .:............:..:..::..:::.::.:..::-:--:.:=++=+#++*##*****+=+=========-:---=----:--:.....::::::..:--::--::==---=--:-:::::+@@@%%
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#@#-:=-==::-.:=+++-=#@@%%@@@@@%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#*+=---====-:::--==-=+#@@@@@@@@@@@@%%#***##**===+*=+===-::-..:::::::... ...... ....::.::.::.--.......... .... ...:::::=+==++++====--::-:-::=:--::-:::--::--::::.:::..:::..:..::...::..::::...-#@@@@@@%%
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%*=+@*.:+---=@@@@@@@@%%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#=--::...:::::-::::::-=+#@@@@@@@%#%#********+--+*++++=::::..::--. .... .....:..:..::... ...::..:...........-:==+==+====----::::::--::::.:...:...::: .:.:-::::::::::...:..::::::....:: .=@@@@@@@@@@@@@%
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%#@@%#@@@@@@@@@@@@#%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#*#@@@#=...  ....:::...-=+##*##*#*+*++***++=-=++==---::..-:... :: .     .......:.  . .:.... ...........:-==+==------::....::.::..............:::::-:::---::--::=-:::--::::::::...=*@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#**#@@@@@@@@@@@@@@@@@%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%@@@@@@=:.:-=-:-::... .-::=++*++++-=+===---===+----::.. ..  .-.  . ...  .   .:=++++=-:  :::.::.:---=-=------:-:::.:-::.:... ..  ....:::::::::--::-::----------------::---::---@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%@@%%@@@%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%*##@@@@#+=-==+=-::..:::..-:-:---:=*=+=-=------:.:..::.:=-. ::      .. ....  .:+*##**##%@@@@@@###**===----.:::. :. ......:::. ::.:::----::::--:--:::::-==-:-=-----=-=--=-:::@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%@@@@@@%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#**#@@@%##***#+-:::=-::--=+=++++***=---::=::-.......=+=---:.  ..::..::::.::..:+#%%%%%%%#####*+====----:.::.::..:..:..::..::::-------------::::--::----==-=======--=+=:-+@@@@@@@@@@@@@@@@@@@#%*=#@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%@%%@@@%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%*+=+%@@@@%%**+=-+*=-+*%%@@@%%%%*+=::--.. . .:::--+-----:...... ......:...  :*%#%@%%%%#++=+==---:::.:.--::...::::::::--::--------::::::::--=--::---=++=-==++=++=+=++=*##*#%%@@@@@@@@@@@@@@@@#=-
-@@@@@@@@@@@@@@@%%#*+=--------=+=+*#%@@@@@@@@@@@@@@@@%%@@@@@@@@@@@%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%#+==------:--*@%@@@+%@@@@@@#%**=-:::....--=+=-=--:-=-=-...-....=%=.:-+=:-=*###*###*+=++=--=:-=-----::..:--::::---------=--------===+++***######%###%######**********++++++=++==-==---:---:---
-@@@@%#********#####***********+*+*******#*#*****%#+*#%%@%@@@@@@%%%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%**++++--:+%@@@@@@@@@@@@@@%#*+=:::... ..:-:::::+:---*##=- . ..+@@@@@@@@@@@%#%@%***+++===---:---:::.-===+=+++*+****++****######%%#%%######%#######*##********+**+++++++=+++++=+===+===---==--
-#######*##########*****#############*#%#*#%******#*##******##%@@@@%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%###**#*#@@@@@@@@@@@@@@@@@%*++-:.:-:   ..::----:=-+#*##%#-==:.:=##@%%%%###*%#++=-===::--::--:-*#%%##%@@%@%@%@%####%####%%%%%%%##%%%###%######%#*#**##****+++++++++====---==--==-=------::--:
-*######*######%######%##%%%%%%%%%%%%%%%%%%%%%%%%%####%###%%#%%#######@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@*+-:.:-++----:---:=--=***#%%%##**##*--*%@@%*#*+##=++===---++**@@@@@@@@@@@@@@@@@@@@%%@@%@%%%%@######*#############********++++*+=++++==============----=::::::::::
-****######%###%%%%#%%%%%@@%%%%@@@@@@@@@@@@@@@@@@@@@@@@@@%%%%%@%%%%%%#####%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@*=: :.:::-=-=---=-=:-%#%@%###%@#***#%%**%###%#**++==-+*#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%@@@@@@@%%#######*******###**#****#*******+==+=+=+=====--=-------=-::---:::
-**#########%%%%%%%%%@%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%@@@@%%%%@%@@%%#%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%*++=---::--:--=--:-*#%##%%%%#**#**#%%%##*+++==--=+#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%%%#%#####################***++*+==++==-=-==--==---------::::::
-#########%%%%%%%%%%%@%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%@@%%%%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%%####*##***+===+==@%%@@%@@%%%#####****=+*==#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%@%@%%%%@%%@@%%@%%%#%%####*#####*#***++*++==+==--==--====---------::-:::
-#####%%%#%%%%%%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%##@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%%%%%#**+**==*##=-+-====+*+*=:=%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%%@@@@@@%@%%%%%%%%@%#%%%######*#*#+++*++++==----------------==-:------:::
-#%%%%%%%%%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%@@@@@@%%%%%%%%#%##%%%%%%%%%%%%%#####***+**++===---:---=-------------:-::::::::
-%%%%@@%@@%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%@@@@@@@@@@@@@@@@@@@@@@@@@@%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%@%@@%%%%%#%%%%%%@%%######**+*==+==-==---------===--==-------::::::::--
-%%%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%%%%%###%%%%#####%%##**++====-------:---===-=--=--==-----:::::::::.
-%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%%###****#*#%########****++++===-------------==--=--------:--::::::.::
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%%##*******#*#******++++===-------:---------------------:-:.::::::::
-%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%%###*#***++*+++++++++++====------====--------------::-::::--:::.... 
-%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%%###**+++++=+++========----:::-:------------:---:::::::::::....  .  
-@%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%###***++++=========----:::::::------:-::----:::::::::::........    
-%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%##*#***======----::-::::::::::--:--::----:::::::::::::::...   .    
-%%%%%@%%@@%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%##*****+===------:::::::::::::::--:---::::::::..:::........        
-%%%%%%%%@@%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%##***++=-:::::::..::::::--:::::::--::::::::::..:::.......          
-%%%#%%%%%%%%%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%###**++=-:.:::::::::::::::::::::::::::.::..:.::......               
-#%%##%%%%%%@%%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%###*++=-:::.....:....:::::::::::::::::.::.::::::......               
-###%%%%%%%%%%%%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%#**++==-::............:.........::::.......::.........                
-%#####%%%%%%@%@%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%##**+=--::......... .........:............::...........                
-######%%%%%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%%##*++=--:::... .............::..........:..:........     ..    .         
-####%##%%%%%%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%%###*++=-:::................................:.........    ..                 
-##%###%%%%%%@%@%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%#*****+-:..:.................................... .......  ..                    
-###%####%#%%%%%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%%##*+++=-:::........... ....................::....................       ..... ..  . 
-######%%##%%%%%%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%%%#*++==-=-:.::.......:............................................ ......... .. .....  
-#########%#%%#%%%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@####*++++==--:::....:.... :.........................................................:   .=@@
-*########%%%%%%%%%%%%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%%#*#**+++====----:..   ....................::.......:....::..........................:=#@@@@@@
-**###########%#%%%%%%%@%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%@@%%%%####*+++++++==--::.     ........::.:.....::....::::::...:....:.:.....:::...::....:=%@@@@@@@@@@@
-*******#**####%%##%%%%%%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%@@@%@@%%@@@%%%%%%#####******++++++===--::..   .. ..............:::.:..::::::::::::...:::.:::::::::..:=*%@@@@@@@@@@@@@@@@
-++++++++++*****#####%%%%%%%%@@%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%@@%%%%%%@%###%#######*#*****++++++===--==-==--=---:.   . ..  ...........:::....:::-::::::::---:--:-::..::-=*%@@@@@@@@@@@@@@@@@@@@@@@@
-======++==+++++++****####%%#%%%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%%%%%%@%%%##%%%%#%%%%%%########**##**#**#**++*++*+++++++====---:::.:.::--=-::::::.         ..... ...........::.:-::....::.   .::=*#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
--------------=====+++++*+*####%%#%%%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%%%@%%%###########*#*#*************+++++++++==++=====---=-----::-::::..:.:....  ..:::::.........  .      ............... .  -*%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-....::..::.::.:::::--------==+++***######%%%%%%%%%@%%%@@@%%%%@@@@@@@@@@@@@@@@@%%@@%%%%@%%@@%%%%%@%%@%%@%%#%%%%%%%######*#####****+**+++++======----------------:::.::.... .:..:.......                                     ..          .:..:..... +@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-...                       ....:::----===++++****###*###################%####%%%%%%###%#########*#*#**#*****#*****++****+++++===---:::................... ....    ..      . .              .             .    .....    .. .....:....... .....:....%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-</script>
-<script id="img-data" type="text/plain">
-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
-</script>
 
-<!-- ─────────────── CANVAS PARTICLE ENGINE (WEBGL2 + 2D FALLBACK) ─────────────── -->
+<!-- ─────────────── CANVAS PARTICLE ENGINE (WEBGL2 TRANSFORM FEEDBACK + 2D FALLBACK) ─────────────── -->
 <script>
     const canvas = document.getElementById('canvas');
     const gl = canvas.getContext('webgl2', {
@@ -1096,7 +1027,7 @@
     if (ctx) ctx.imageSmoothingEnabled = false;
 
     let count = 0;
-    let pPos, pBase, pDensity, pEasing, pSpriteX, pSpriteY, pUV;
+    let pPos, pBase, pDensity, pEasing, pSpriteX, pSpriteY;
     let atlas = null;
     let cellW = 0, cellH = 0, halfCellW = 0, halfCellH = 0;
     let animationId = null;
@@ -1105,6 +1036,10 @@
     let initPromise = null;
     let lastInitW = 0, lastInitH = 0;
     let contextLost = false;
+    let cachedLines = null;
+    let cachedImg = null;
+    let lastFrameTime = 0;
+    let settleUntil = 0;
 
     // Spatial grid + dirty rect state for 2D fallback mouse hover
     let gridRows = 0, gridCols = 0, gridBucket = null;
@@ -1114,8 +1049,13 @@
     let prevDX0 = 0, prevDY0 = 0, prevDX1 = 0, prevDY1 = 0;
     let forceFull2D = true;
 
-    // WebGL2 objects
-    let glProg = null, glVao = null, glQuadBuf = null, glPosBuf = null, glUVBuf = null, glAtlasTex = null;
+    // WebGL2 Transform Feedback + Instanced Render objects
+    let glUpdateProg = null, glRenderProg = null, glTF = null;
+    let glUpdateVaos = [null, null], glRenderVaos = [null, null];
+    let glPosBufs = [null, null];
+    let glQuadBuf = null, glBaseBuf = null, glPropsBuf = null, glUVBuf = null, glAtlasTex = null;
+    let glPing = 0;
+    let glUpdMouse = null, glUpdHasMouse = null, glUpdRadius = null, glUpdDtFrames = null, glUpdSnap = null;
     let glURes = null, glUCell = null, glUUVCell = null;
     let glUVCellX = 0, glUVCellY = 0;
 
@@ -1130,10 +1070,31 @@
     let dpr = computeDpr();
     const mouse = { x: null, y: null, radius: 60 * dpr, radiusSq: (60 * dpr) * (60 * dpr) };
 
-    function wakeLoop() {
+    function wakeLoop(holdMs) {
+        if (holdMs) {
+            const target = performance.now() + holdMs;
+            if (target > settleUntil) settleUntil = target;
+        }
+        needsDraw = true;
         if (!animationId && count > 0 && !document.hidden && !contextLost) {
+            lastFrameTime = performance.now();
             animationId = requestAnimationFrame(draw);
         }
+    }
+
+    function disposeWebGLResources() {
+        if (!gl) return;
+        if (glAtlasTex) { gl.deleteTexture(glAtlasTex); glAtlasTex = null; }
+        if (glPosBufs[0]) { gl.deleteBuffer(glPosBufs[0]); glPosBufs[0] = null; }
+        if (glPosBufs[1]) { gl.deleteBuffer(glPosBufs[1]); glPosBufs[1] = null; }
+        if (glBaseBuf) { gl.deleteBuffer(glBaseBuf); glBaseBuf = null; }
+        if (glPropsBuf) { gl.deleteBuffer(glPropsBuf); glPropsBuf = null; }
+        if (glUVBuf) { gl.deleteBuffer(glUVBuf); glUVBuf = null; }
+        if (glUpdateVaos[0]) { gl.deleteVertexArray(glUpdateVaos[0]); glUpdateVaos[0] = null; }
+        if (glUpdateVaos[1]) { gl.deleteVertexArray(glUpdateVaos[1]); glUpdateVaos[1] = null; }
+        if (glRenderVaos[0]) { gl.deleteVertexArray(glRenderVaos[0]); glRenderVaos[0] = null; }
+        if (glRenderVaos[1]) { gl.deleteVertexArray(glRenderVaos[1]); glRenderVaos[1] = null; }
+        if (glTF) { gl.deleteTransformFeedback(glTF); glTF = null; }
     }
 
     if (gl) {
@@ -1147,12 +1108,17 @@
         }, false);
         canvas.addEventListener('webglcontextrestored', () => {
             contextLost = false;
-            glProg = null;
-            glVao = null;
+            glUpdateProg = null;
+            glRenderProg = null;
             glQuadBuf = null;
-            glPosBuf = null;
-            glUVBuf = null;
             glAtlasTex = null;
+            glPosBufs = [null, null];
+            glBaseBuf = null;
+            glPropsBuf = null;
+            glUVBuf = null;
+            glUpdateVaos = [null, null];
+            glRenderVaos = [null, null];
+            glTF = null;
             init();
         }, false);
     }
@@ -1160,24 +1126,24 @@
     window.addEventListener('mousemove', e => {
         mouse.x = e.clientX * dpr;
         mouse.y = e.clientY * dpr;
-        wakeLoop();
+        wakeLoop(1800);
     }, { passive: true });
     window.addEventListener('mouseout', () => {
         mouse.x = null;
         mouse.y = null;
-        wakeLoop();
+        wakeLoop(4500);
     }, { passive: true });
     window.addEventListener('touchmove', e => {
         if (e.touches.length > 0) {
             mouse.x = e.touches[0].clientX * dpr;
             mouse.y = e.touches[0].clientY * dpr;
-            wakeLoop();
+            wakeLoop(1800);
         }
     }, { passive: true });
     window.addEventListener('touchend', () => {
         mouse.x = null;
         mouse.y = null;
-        wakeLoop();
+        wakeLoop(4500);
     }, { passive: true });
 
     document.addEventListener('visibilitychange', () => {
@@ -1187,13 +1153,81 @@
                 animationId = null;
             }
         } else if (needsDraw) {
-            wakeLoop();
+            wakeLoop(0);
         }
     });
 
-    function setupWebGLProgram() {
-        if (glProg) return true;
-        const vsSrc = `#version 300 es
+    function compileShader(type, src) {
+        const sh = gl.createShader(type);
+        gl.shaderSource(sh, src);
+        gl.compileShader(sh);
+        if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+            gl.deleteShader(sh);
+            return null;
+        }
+        return sh;
+    }
+
+    function setupWebGLPrograms() {
+        if (glUpdateProg && glRenderProg) return true;
+
+        // 1. GPU Physics Transform Feedback Program (runs with RASTERIZER_DISCARD)
+        const vsUpdateSrc = `#version 300 es
+precision highp float;
+in vec2 aPos;
+in vec2 aBase;
+in vec2 aProps;
+uniform vec2 uMouse;
+uniform float uHasMouse;
+uniform float uRadius;
+uniform float uDtFrames;
+uniform float uSnap;
+out vec2 vNextPos;
+void main() {
+    vec2 p = aPos;
+    if (uHasMouse > 0.5) {
+        vec2 diff = uMouse - p;
+        float d2 = dot(diff, diff);
+        if (d2 < uRadius * uRadius && d2 > 0.0001) {
+            float d = sqrt(d2);
+            float push = ((uRadius - d) / uRadius) * aProps.x * 0.6 * uDtFrames;
+            p -= (diff / d) * push;
+        }
+    }
+    vec2 toBase = aBase - p;
+    if (uSnap > 0.5 && uHasMouse < 0.5) {
+        p = aBase;
+    } else if (abs(toBase.x) > 0.05 || abs(toBase.y) > 0.05) {
+        float factor = 1.0 - pow(1.0 - aProps.y, uDtFrames);
+        p += toBase * factor;
+    } else if (uHasMouse < 0.5) {
+        p = aBase;
+    }
+    vNextPos = p;
+}`;
+        const fsDummySrc = `#version 300 es
+precision lowp float;
+out vec4 outDummy;
+void main() { outDummy = vec4(0.0); }`;
+
+        const uvs = compileShader(gl.VERTEX_SHADER, vsUpdateSrc);
+        const ufs = compileShader(gl.FRAGMENT_SHADER, fsDummySrc);
+        if (!uvs || !ufs) return false;
+
+        const updProg = gl.createProgram();
+        gl.attachShader(updProg, uvs);
+        gl.attachShader(updProg, ufs);
+        gl.transformFeedbackVaryings(updProg, ['vNextPos'], gl.SEPARATE_ATTRIBS);
+        gl.linkProgram(updProg);
+        gl.deleteShader(uvs);
+        gl.deleteShader(ufs);
+        if (!gl.getProgramParameter(updProg, gl.LINK_STATUS)) {
+            gl.deleteProgram(updProg);
+            return false;
+        }
+
+        // 2. Instanced Glyph Render Program (1 draw call for all 22,481 particles)
+        const vsRenderSrc = `#version 300 es
 precision mediump float;
 in vec2 aQuad;
 in vec2 aPos;
@@ -1208,7 +1242,7 @@ void main() {
     gl_Position = vec4(clip.x, -clip.y, 0.0, 1.0);
     vUV = aUV + aQuad * uUVCell;
 }`;
-        const fsSrc = `#version 300 es
+        const fsRenderSrc = `#version 300 es
 precision mediump float;
 uniform sampler2D uAtlas;
 in vec2 vUV;
@@ -1218,66 +1252,75 @@ void main() {
     if (c.a < 0.02) discard;
     outColor = c;
 }`;
-        const compile = (type, src) => {
-            const sh = gl.createShader(type);
-            gl.shaderSource(sh, src);
-            gl.compileShader(sh);
-            if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
-                gl.deleteShader(sh);
-                return null;
-            }
-            return sh;
-        };
-        const vs = compile(gl.VERTEX_SHADER, vsSrc);
-        const fs = compile(gl.FRAGMENT_SHADER, fsSrc);
-        if (!vs || !fs) return false;
 
-        const prog = gl.createProgram();
-        gl.attachShader(prog, vs);
-        gl.attachShader(prog, fs);
-        gl.linkProgram(prog);
-        gl.deleteShader(vs);
-        gl.deleteShader(fs);
-        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-            gl.deleteProgram(prog);
+        const rvs = compileShader(gl.VERTEX_SHADER, vsRenderSrc);
+        const rfs = compileShader(gl.FRAGMENT_SHADER, fsRenderSrc);
+        if (!rvs || !rfs) {
+            gl.deleteProgram(updProg);
             return false;
         }
 
-        glProg = prog;
-        glURes = gl.getUniformLocation(prog, 'uRes');
-        glUCell = gl.getUniformLocation(prog, 'uCell');
-        glUUVCell = gl.getUniformLocation(prog, 'uUVCell');
+        const renProg = gl.createProgram();
+        gl.attachShader(renProg, rvs);
+        gl.attachShader(renProg, rfs);
+        gl.linkProgram(renProg);
+        gl.deleteShader(rvs);
+        gl.deleteShader(rfs);
+        if (!gl.getProgramParameter(renProg, gl.LINK_STATUS)) {
+            gl.deleteProgram(updProg);
+            gl.deleteProgram(renProg);
+            return false;
+        }
 
-        glVao = gl.createVertexArray();
-        gl.bindVertexArray(glVao);
+        glUpdateProg = updProg;
+        glRenderProg = renProg;
 
-        const quadLoc = gl.getAttribLocation(prog, 'aQuad');
-        glQuadBuf = gl.createBuffer();
-        gl.bindBuffer(gl.ARRAY_BUFFER, glQuadBuf);
-        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
-        gl.enableVertexAttribArray(quadLoc);
-        gl.vertexAttribPointer(quadLoc, 2, gl.FLOAT, false, 0, 0);
+        glUpdMouse = gl.getUniformLocation(updProg, 'uMouse');
+        glUpdHasMouse = gl.getUniformLocation(updProg, 'uHasMouse');
+        glUpdRadius = gl.getUniformLocation(updProg, 'uRadius');
+        glUpdDtFrames = gl.getUniformLocation(updProg, 'uDtFrames');
+        glUpdSnap = gl.getUniformLocation(updProg, 'uSnap');
 
-        const posLoc = gl.getAttribLocation(prog, 'aPos');
-        glPosBuf = gl.createBuffer();
-        gl.bindBuffer(gl.ARRAY_BUFFER, glPosBuf);
-        gl.enableVertexAttribArray(posLoc);
-        gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
-        gl.vertexAttribDivisor(posLoc, 1);
+        glURes = gl.getUniformLocation(renProg, 'uRes');
+        glUCell = gl.getUniformLocation(renProg, 'uCell');
+        glUUVCell = gl.getUniformLocation(renProg, 'uUVCell');
 
-        const uvLoc = gl.getAttribLocation(prog, 'aUV');
-        glUVBuf = gl.createBuffer();
-        gl.bindBuffer(gl.ARRAY_BUFFER, glUVBuf);
-        gl.enableVertexAttribArray(uvLoc);
-        gl.vertexAttribPointer(uvLoc, 2, gl.FLOAT, false, 0, 0);
-        gl.vertexAttribDivisor(uvLoc, 1);
+        if (!glQuadBuf) {
+            glQuadBuf = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, glQuadBuf);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
+        }
 
-        gl.useProgram(prog);
-        gl.uniform1i(gl.getUniformLocation(prog, 'uAtlas'), 0);
+        gl.useProgram(renProg);
+        gl.uniform1i(gl.getUniformLocation(renProg, 'uAtlas'), 0);
         gl.enable(gl.BLEND);
         gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
         gl.clearColor(5 / 255, 5 / 255, 5 / 255, 1.0);
         return true;
+    }
+
+    async function loadPortraitAssets() {
+        const tasks = [];
+        if (!cachedLines) {
+            tasks.push(
+                fetch('assets/ascii.v1.txt')
+                    .then(r => {
+                        if (!r.ok) throw new Error('ascii fetch failed: ' + r.status);
+                        return r.text();
+                    })
+                    .then(t => { cachedLines = t.replace(/^\n/, '').split('\n'); })
+            );
+        }
+        if (!cachedImg) {
+            tasks.push(new Promise((res, rej) => {
+                const i = new Image();
+                i.decoding = 'async';
+                i.onload = () => { cachedImg = i; res(); };
+                i.onerror = rej;
+                i.src = 'assets/portrait.v1.jpg';
+            }));
+        }
+        if (tasks.length > 0) await Promise.all(tasks);
     }
 
     async function init() {
@@ -1295,33 +1338,25 @@ void main() {
             mouse.radius = 60 * dpr;
             mouse.radiusSq = mouse.radius * mouse.radius;
 
-            const text = document.getElementById('ascii-data').textContent.replace(/^\n/, '');
-            const lines = text.split('\n');
+            const assetPromise = loadPortraitAssets();
+            const fontPromise = (document.fonts && document.fonts.ready)
+                ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 200))])
+                : Promise.resolve();
+            await Promise.all([assetPromise, fontPromise]);
 
-            const img = await new Promise((res, rej) => {
-                const i = new Image();
-                i.onload = () => res(i);
-                i.onerror = rej;
-                i.src = 'data:image/jpeg;base64,' + document.getElementById('img-data').textContent.trim();
-                if (i.complete) res(i);
-            });
-
-            if (document.fonts && document.fonts.ready) {
-                await Promise.race([
-                    document.fonts.ready,
-                    new Promise(r => setTimeout(r, 200))
-                ]);
-            }
+            const lines = cachedLines;
+            const img = cachedImg;
+            if (!lines || !img) return false;
 
             gridRows = lines.length;
             gridCols = 0;
             for (const l of lines) if (l.length > gridCols) gridCols = l.length;
 
-            canvas.width  = Math.round(window.innerWidth * dpr);
+            canvas.width = Math.round(window.innerWidth * dpr);
             canvas.height = Math.round(window.innerHeight * dpr);
 
             const off = document.createElement('canvas');
-            off.width  = gridCols;
+            off.width = gridCols;
             off.height = gridRows;
             const offCtx = off.getContext('2d');
             offCtx.drawImage(img, 0, 0, gridCols, gridRows);
@@ -1364,7 +1399,6 @@ void main() {
                     const red = px[i4], green = px[i4 + 1], blue = px[i4 + 2];
                     if (red < 28 && green < 28 && blue < 28) continue;
 
-                    // Quantize RGB to multiples of 16 without overflow wrap at >= 248
                     const qr = red >= 248 ? 255 : (red + 8) & 0xF0;
                     const qg = green >= 248 ? 255 : (green + 8) & 0xF0;
                     const qb = blue >= 248 ? 255 : (blue + 8) & 0xF0;
@@ -1406,67 +1440,112 @@ void main() {
             }
 
             count = tempIdx.length;
-            pPos = new Float32Array(count * 2);
-            pBase = new Float32Array(count * 2);
-            pDensity = new Float32Array(count);
-            pEasing = new Float32Array(count);
+            const initPos = new Float32Array(count * 2);
+            const initBase = new Float32Array(count * 2);
 
-            if (gl) {
-                pUV = new Float32Array(count * 2);
+            if (gl && setupWebGLPrograms()) {
+                disposeWebGLResources();
+
+                const initProps = new Float32Array(count * 2);
+                const initUV = new Float32Array(count * 2);
                 const invW = 1 / atlas.width;
                 const invH = 1 / atlas.height;
                 glUVCellX = cellW * invW;
                 glUVCellY = cellH * invH;
+
                 for (let i = 0; i < count; i++) {
                     const i2 = i * 2;
+                    const bx = tempBX[i];
+                    const by = tempBY[i];
+                    initBase[i2] = bx;
+                    initBase[i2 + 1] = by;
+                    initProps[i2] = Math.random() * 20 + 5;
+                    initProps[i2 + 1] = Math.random() * 0.015 + 0.012;
+
                     const s = tempIdx[i];
-                    pUV[i2] = (s % atlasCols) * glUVCellX;
-                    pUV[i2 + 1] = ((s / atlasCols) | 0) * glUVCellY;
-                }
-            } else {
-                pSpriteX = new Uint16Array(count);
-                pSpriteY = new Uint16Array(count);
-                for (let i = 0; i < count; i++) {
-                    const s = tempIdx[i];
-                    pSpriteX[i] = (s % atlasCols) * cellW;
-                    pSpriteY[i] = ((s / atlasCols) | 0) * cellH;
-                }
-            }
+                    initUV[i2] = (s % atlasCols) * glUVCellX;
+                    initUV[i2 + 1] = ((s / atlasCols) | 0) * glUVCellY;
 
-            for (let i = 0; i < count; i++) {
-                const i2 = i * 2;
-                const bx = tempBX[i];
-                const by = tempBY[i];
-                pBase[i2] = bx;
-                pBase[i2 + 1] = by;
-                pDensity[i] = Math.random() * 20 + 5;
-                pEasing[i] = Math.random() * 0.015 + 0.012;
-
-                if (prefersReducedMotion) {
-                    pPos[i2] = bx;
-                    pPos[i2 + 1] = by;
-                } else {
-                    const angle = Math.random() * Math.PI * 2;
-                    const dist = (Math.random() * 85 + 25) * dpr;
-                    pPos[i2] = bx + Math.cos(angle) * dist;
-                    pPos[i2 + 1] = by + Math.sin(angle) * dist;
+                    if (prefersReducedMotion) {
+                        initPos[i2] = bx;
+                        initPos[i2 + 1] = by;
+                    } else {
+                        const angle = Math.random() * Math.PI * 2;
+                        const dist = (Math.random() * 85 + 25) * dpr;
+                        initPos[i2] = bx + Math.cos(angle) * dist;
+                        initPos[i2 + 1] = by + Math.sin(angle) * dist;
+                    }
                 }
-            }
 
-            if (gl && setupWebGLProgram()) {
+                // Allocate ping-pong position buffers + static attribute buffers on GPU
+                glPosBufs[0] = gl.createBuffer();
+                gl.bindBuffer(gl.ARRAY_BUFFER, glPosBufs[0]);
+                gl.bufferData(gl.ARRAY_BUFFER, initPos, gl.DYNAMIC_COPY);
+
+                glPosBufs[1] = gl.createBuffer();
+                gl.bindBuffer(gl.ARRAY_BUFFER, glPosBufs[1]);
+                gl.bufferData(gl.ARRAY_BUFFER, initPos.byteLength, gl.DYNAMIC_COPY);
+
+                glBaseBuf = gl.createBuffer();
+                gl.bindBuffer(gl.ARRAY_BUFFER, glBaseBuf);
+                gl.bufferData(gl.ARRAY_BUFFER, initBase, gl.STATIC_DRAW);
+
+                glPropsBuf = gl.createBuffer();
+                gl.bindBuffer(gl.ARRAY_BUFFER, glPropsBuf);
+                gl.bufferData(gl.ARRAY_BUFFER, initProps, gl.STATIC_DRAW);
+
+                glUVBuf = gl.createBuffer();
+                gl.bindBuffer(gl.ARRAY_BUFFER, glUVBuf);
+                gl.bufferData(gl.ARRAY_BUFFER, initUV, gl.STATIC_DRAW);
+
+                // Build Update VAOs (read posA -> write posB, and vice versa)
+                const uPosLoc = gl.getAttribLocation(glUpdateProg, 'aPos');
+                const uBaseLoc = gl.getAttribLocation(glUpdateProg, 'aBase');
+                const uPropsLoc = gl.getAttribLocation(glUpdateProg, 'aProps');
+                for (let k = 0; k < 2; k++) {
+                    glUpdateVaos[k] = gl.createVertexArray();
+                    gl.bindVertexArray(glUpdateVaos[k]);
+                    gl.bindBuffer(gl.ARRAY_BUFFER, glPosBufs[k]);
+                    gl.enableVertexAttribArray(uPosLoc);
+                    gl.vertexAttribPointer(uPosLoc, 2, gl.FLOAT, false, 0, 0);
+                    gl.bindBuffer(gl.ARRAY_BUFFER, glBaseBuf);
+                    gl.enableVertexAttribArray(uBaseLoc);
+                    gl.vertexAttribPointer(uBaseLoc, 2, gl.FLOAT, false, 0, 0);
+                    gl.bindBuffer(gl.ARRAY_BUFFER, glPropsBuf);
+                    gl.enableVertexAttribArray(uPropsLoc);
+                    gl.vertexAttribPointer(uPropsLoc, 2, gl.FLOAT, false, 0, 0);
+                }
+
+                // Build Render VAOs (instanced quad per particle)
+                const rQuadLoc = gl.getAttribLocation(glRenderProg, 'aQuad');
+                const rPosLoc = gl.getAttribLocation(glRenderProg, 'aPos');
+                const rUVLoc = gl.getAttribLocation(glRenderProg, 'aUV');
+                for (let k = 0; k < 2; k++) {
+                    glRenderVaos[k] = gl.createVertexArray();
+                    gl.bindVertexArray(glRenderVaos[k]);
+                    gl.bindBuffer(gl.ARRAY_BUFFER, glQuadBuf);
+                    gl.enableVertexAttribArray(rQuadLoc);
+                    gl.vertexAttribPointer(rQuadLoc, 2, gl.FLOAT, false, 0, 0);
+                    gl.bindBuffer(gl.ARRAY_BUFFER, glPosBufs[k]);
+                    gl.enableVertexAttribArray(rPosLoc);
+                    gl.vertexAttribPointer(rPosLoc, 2, gl.FLOAT, false, 0, 0);
+                    gl.vertexAttribDivisor(rPosLoc, 1);
+                    gl.bindBuffer(gl.ARRAY_BUFFER, glUVBuf);
+                    gl.enableVertexAttribArray(rUVLoc);
+                    gl.vertexAttribPointer(rUVLoc, 2, gl.FLOAT, false, 0, 0);
+                    gl.vertexAttribDivisor(rUVLoc, 1);
+                }
+                gl.bindVertexArray(null);
+
+                glTF = gl.createTransformFeedback();
+                glPing = 0;
+
                 gl.viewport(0, 0, canvas.width, canvas.height);
-                gl.useProgram(glProg);
+                gl.useProgram(glRenderProg);
                 gl.uniform2f(glURes, canvas.width, canvas.height);
                 gl.uniform2f(glUCell, cellW, cellH);
                 gl.uniform2f(glUUVCell, glUVCellX, glUVCellY);
 
-                gl.bindBuffer(gl.ARRAY_BUFFER, glPosBuf);
-                gl.bufferData(gl.ARRAY_BUFFER, pPos, gl.DYNAMIC_DRAW);
-
-                gl.bindBuffer(gl.ARRAY_BUFFER, glUVBuf);
-                gl.bufferData(gl.ARRAY_BUFFER, pUV, gl.STATIC_DRAW);
-
-                if (glAtlasTex) gl.deleteTexture(glAtlasTex);
                 glAtlasTex = gl.createTexture();
                 gl.activeTexture(gl.TEXTURE0);
                 gl.bindTexture(gl.TEXTURE_2D, glAtlasTex);
@@ -1476,23 +1555,54 @@ void main() {
                 gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
                 gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
                 gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, atlas);
-                // Texture is on GPU now; free the 2D atlas canvas memory
                 atlas = null;
+            } else {
+                pPos = initPos;
+                pBase = initBase;
+                pDensity = new Float32Array(count);
+                pEasing = new Float32Array(count);
+                pSpriteX = new Uint16Array(count);
+                pSpriteY = new Uint16Array(count);
+
+                for (let i = 0; i < count; i++) {
+                    const i2 = i * 2;
+                    const bx = tempBX[i];
+                    const by = tempBY[i];
+                    pBase[i2] = bx;
+                    pBase[i2 + 1] = by;
+                    pDensity[i] = Math.random() * 20 + 5;
+                    pEasing[i] = Math.random() * 0.015 + 0.012;
+                    const s = tempIdx[i];
+                    pSpriteX[i] = (s % atlasCols) * cellW;
+                    pSpriteY[i] = ((s / atlasCols) | 0) * cellH;
+                    if (prefersReducedMotion) {
+                        pPos[i2] = bx;
+                        pPos[i2 + 1] = by;
+                    } else {
+                        const angle = Math.random() * Math.PI * 2;
+                        const dist = (Math.random() * 85 + 25) * dpr;
+                        pPos[i2] = bx + Math.cos(angle) * dist;
+                        pPos[i2 + 1] = by + Math.sin(angle) * dist;
+                    }
+                }
             }
 
             isSettled = prefersReducedMotion;
             hasPrevDirty = false;
             forceFull2D = true;
 
-            draw();
+            const now = performance.now();
+            lastFrameTime = now;
+            settleUntil = now + (prefersReducedMotion ? 0 : 6500);
+            draw(now);
             return true;
-        } catch(e) {
+        } catch (e) {
             console.error(e);
             return false;
         }
     }
 
-    function updateParticle(i, hasMouse, mx, my, mRad, mRadSq) {
+    function updateParticle2D(i, hasMouse, mx, my, mRad, mRadSq) {
         const i2 = i * 2;
         const ox = pPos[i2];
         const oy = pPos[i2 + 1];
@@ -1531,8 +1641,9 @@ void main() {
         return Math.abs(nx - ox) > 0.03 || Math.abs(ny - oy) > 0.03;
     }
 
-    function draw() {
+    function draw(now) {
         if (contextLost) return;
+        if (!now) now = performance.now();
 
         const mx = mouse.x;
         const my = mouse.y;
@@ -1541,21 +1652,49 @@ void main() {
         const mRadSq = mouse.radiusSq;
         let stillMoving = false;
 
-        if (gl && glProg) {
-            for (let i = 0; i < count; i++) {
-                if (updateParticle(i, hasMouse, mx, my, mRad, mRadSq)) stillMoving = true;
+        if (gl && glUpdateProg && glRenderProg && glTF) {
+            const dtFrames = Math.min(Math.max((now - lastFrameTime) / (1000 / 60), 0.1), 3.0);
+            lastFrameTime = now;
+            const shouldSleep = now >= settleUntil;
+            const snap = (shouldSleep && !hasMouse) ? 1.0 : 0.0;
+
+            // GPU physics pass (0 bytes uploaded, 0 JS per-particle work)
+            if (!shouldSleep || snap > 0.5) {
+                const src = glPing;
+                const dst = 1 - glPing;
+                gl.useProgram(glUpdateProg);
+                gl.uniform2f(glUpdMouse, hasMouse ? mx : -99999.0, hasMouse ? my : -99999.0);
+                gl.uniform1f(glUpdHasMouse, hasMouse ? 1.0 : 0.0);
+                gl.uniform1f(glUpdRadius, mRad);
+                gl.uniform1f(glUpdDtFrames, dtFrames);
+                gl.uniform1f(glUpdSnap, snap);
+
+                gl.bindVertexArray(glUpdateVaos[src]);
+                gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK, glTF);
+                gl.bindBufferBase(gl.TRANSFORM_FEEDBACK_BUFFER, 0, glPosBufs[dst]);
+                gl.enable(gl.RASTERIZER_DISCARD);
+                gl.beginTransformFeedback(gl.POINTS);
+                gl.drawArrays(gl.POINTS, 0, count);
+                gl.endTransformFeedback();
+                gl.disable(gl.RASTERIZER_DISCARD);
+                gl.bindBufferBase(gl.TRANSFORM_FEEDBACK_BUFFER, 0, null);
+                gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK, null);
+                glPing = dst;
             }
+
+            // Single instanced draw call for all 22,481 particles
+            gl.useProgram(glRenderProg);
             gl.clear(gl.COLOR_BUFFER_BIT);
-            gl.bindBuffer(gl.ARRAY_BUFFER, glPosBuf);
-            gl.bufferSubData(gl.ARRAY_BUFFER, 0, pPos);
-            gl.bindVertexArray(glVao);
+            gl.bindVertexArray(glRenderVaos[glPing]);
             gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, count);
+            gl.bindVertexArray(null);
+
+            stillMoving = !shouldSleep;
         } else if (ctx && atlas) {
             const cw = canvas.width;
             const ch = canvas.height;
 
             if (isSettled && !forceFull2D && gridBucket) {
-                // Local spatial-grid dirty-rect update: only touches ~150-350 particles around cursor
                 const pad = mRad + Math.max(cellW, cellH) + 32 * dpr;
                 let dx0 = hasMouse ? Math.max(0, Math.floor(mx - pad)) : cw;
                 let dy0 = hasMouse ? Math.max(0, Math.floor(my - pad)) : ch;
@@ -1587,7 +1726,7 @@ void main() {
                         for (let c = c0; c <= c1; c++) {
                             const i = gridBucket[rowBase + c];
                             if (i === -1) continue;
-                            if (updateParticle(i, hasMouse, mx, my, mRad, mRadSq)) stillMoving = true;
+                            if (updateParticle2D(i, hasMouse, mx, my, mRad, mRadSq)) stillMoving = true;
                             const i2 = i * 2;
                             ctx.drawImage(
                                 atlas,
@@ -1606,7 +1745,6 @@ void main() {
                     }
                 }
             } else {
-                // Full frame redraw during initial assembly with viewport culling
                 forceFull2D = false;
                 ctx.fillStyle = '#050505';
                 ctx.fillRect(0, 0, cw, ch);
@@ -1614,7 +1752,7 @@ void main() {
                 const maxX = cw + cellW;
                 const maxY = ch + cellH;
                 for (let i = 0; i < count; i++) {
-                    if (updateParticle(i, hasMouse, mx, my, mRad, mRadSq)) stillMoving = true;
+                    if (updateParticle2D(i, hasMouse, mx, my, mRad, mRadSq)) stillMoving = true;
                     const i2 = i * 2;
                     const nx = pPos[i2];
                     const ny = pPos[i2 + 1];
@@ -1654,7 +1792,6 @@ void main() {
                 if (!isMobileViewport()) startCanvasIfNeeded();
                 return;
             }
-            // Ignore mobile address bar show/hide height jitters
             const w = window.innerWidth;
             const h = window.innerHeight;
             if (w === lastInitW && Math.abs(h - lastInitH) < 120) return;
@@ -1662,7 +1799,7 @@ void main() {
         }, 300);
     }, { passive: true });
 
-    // Defer heavy canvas/atlas setup on mobile behind #mobile-notice
+    // Defer heavy canvas/asset setup on mobile behind #mobile-notice
     if (isMobileViewport()) {
         window.__canvasInitPromise = Promise.resolve(true);
     } else {
